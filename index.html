@@ -122,6 +122,21 @@
       z-index: 100;
     }
     .skip-link:focus { left: 16px; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    :where(a:any-link, button, input):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     .shell { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
@@ -168,6 +183,9 @@
     }
     .nav-bar a:hover { color: var(--ink); }
     .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 32px;
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -311,8 +329,11 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
     .grid-3 {
       display: grid;
@@ -361,6 +382,7 @@
       background: var(--pill);
       color: var(--accent);
       font-weight: 600;
+      white-space: nowrap;
     }
     .card h3 { margin: 10px 0 6px; font-size: 18px; line-height: 1.35; }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
@@ -389,6 +411,7 @@
     }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .cat-pill {
+      min-block-size: 32px;
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -421,7 +444,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 20px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
     }
 
     footer {
@@ -470,7 +495,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section id="top" class="hero">
       <div class="hero-dots" aria-hidden="true"></div>
       <div class="shell hero-inner">
@@ -478,18 +503,18 @@
         <h1>STARDUST</h1>
         <p class="hero-lead">把模糊的 AI 需求，构筑为可运行、可复核、可交付的系统。</p>
         <p class="hero-sub">
-          独立构建并维护 20+ 原创 DeepSeek Harness（<code>dsh-*</code>）插件生态（含 12 个原生工作台，支持 13 套明亮风格与 8 套中英双层字体）与证据优先的自动化视频流水线，覆盖多账号邮件、大师级演示文稿、代码驱动视频、Blender 3D、语音工坊、任务记忆、代码安全与 Windows 桌面自动化。
+          独立构建并维护 20+ 原创 DeepSeek Harness（<code>dsh-*</code>）插件生态（含 12 个原生工作台，支持 13 套明亮风格与 8 套中英双层字体）与证据优先的自动化视频流水线，覆盖大师级演示文稿、多账号邮件、代码驱动视频、Blender 3D、语音工坊、任务记忆、代码安全与 Windows 桌面自动化。
         </p>
 
         <div class="cta-row">
-          <a href="#flagship" class="btn-primary">查看核心代表作 ↓</a>
-          <a href="#ecosystem" class="btn-secondary">检索全部 24 个原创仓库</a>
+          <a href="#flagship" class="btn-primary">查看高星代表作 ↓</a>
+          <a href="#ecosystem" class="btn-secondary">检索全部 23 个原创仓库</a>
           <a href="https://github.com/STARDUSTLC666" target="_blank" rel="noreferrer" class="btn-secondary">GitHub 主页 ↗</a>
         </div>
 
         <div class="metrics">
-          <div class="metric-pill"><strong>300+</strong> GitHub Stars</div>
-          <div class="metric-pill"><strong>570K+</strong> npm 累计下载</div>
+          <div class="metric-pill"><strong>340+</strong> GitHub Stars</div>
+          <div class="metric-pill"><strong>675K+</strong> npm 累计下载</div>
           <div class="metric-pill"><strong>20+</strong> 原创插件 · 12 原生工作台</div>
           <div class="metric-pill"><strong>01 可运行 · 02 可复核 · 03 可维护</strong></div>
         </div>
@@ -513,12 +538,12 @@
     </section>
 
     <div class="shell">
-      <!-- 01. Flagship Workbenches -->
-      <section id="flagship" class="section" aria-labelledby="flagship-title">
+      <!-- 01. Flagship Workbenches (Top 6 by Stars + Pipeline & Suite) -->
+      <section id="flagship" class="section">
         <div class="section-head">
           <div>
-            <div class="section-tag">01 // SELECTED WORKBENCHES</div>
-            <h2 id="flagship-title">核心代表作与主力工作台</h2>
+            <div class="section-tag">01 // TOP-STARRED WORKBENCHES</div>
+            <h2 id="flagship-title">高星代表作与主力工作台</h2>
           </div>
           <span class="section-note">100% Original Open-Source Projects</span>
         </div>
@@ -527,64 +552,101 @@
           <article class="card">
             <div>
               <div class="card-meta">
-                <span class="card-badge">01 · WORKBENCH</span>
-                <span>★ 52 · Fork 16 · v0.34.1 · 4.2万+ 下载</span>
-              </div>
-              <h3>dsh-email · 多账号邮件工作台</h3>
-              <p>默认「信桌」航空信叠卡分拣（1 键切经典三栏），支持 IMAP/POP3/SMTP、Google/Outlook OAuth 与 AgentMail 多账号、本地通讯录拼音补全、图文草稿定时发与互动鲸鱼娘信使。</p>
-            </div>
-            <div class="card-links">
-              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-email" target="_blank" rel="noreferrer">查看仓库 dsh-email ↗</a>
-              <code>信桌 v4</code>
-              <code>OAuth 2.0</code>
-              <code>IMAP / SMTP</code>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-meta">
-                <span class="card-badge">02 · VIDEO ENGINES</span>
-                <span>★ 84 合计 · v0.13 / v0.14 · 8.3万+ 下载</span>
-              </div>
-              <h3>dsh-remotion &amp; dsh-hyperframes</h3>
-              <p>代码驱动双视频工作台，默认升级 OP-DSH 硬件多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间轴），覆盖官方 Remotion（React）与 HyperFrames（HTML/GSAP）技能与本地 MP4 导出。</p>
-            </div>
-            <div class="card-links">
-              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-remotion" target="_blank" rel="noreferrer">dsh-remotion (45★) ↗</a>
-              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-hyperframes" target="_blank" rel="noreferrer">dsh-hyperframes (39★) ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-meta">
-                <span class="card-badge">03 · SLIDE DELIVERY</span>
-                <span>★ 51 · Fork 5 · v1.1.0 · 10.4万+ 下载</span>
+                <span class="card-badge">01 · SLIDE DELIVERY</span>
+                <span>★ 81 · Fork 5 · v1.1.5 · 12.4万+ 下载</span>
               </div>
               <h3>dsh-ppt · 大师级演示文稿引擎与灯箱工作台</h3>
-              <p>支持 1:1 套用公司固定模板（直出 PowerPoint 母版视图可编辑原生 slideMaster）、三模权威深研（SLOP-01..15 自修）、16:9 实体胶片灯箱、41 种原生可编辑图谱、24 主题 / 20 范本与六端逆向 Office 导出，直出离线 HTML + 100% 可编辑 PPTX。</p>
+              <p>支持 1:1 套用公司固定模板（直出 PowerPoint 母版视图可编辑原生 slideMaster）、LaTeX / Beamer 导入、三模权威深研（SLOP-01..15 自修）、16:9 实体胶片灯箱、41 种原生可编辑图谱与按需工具加载，直出离线 HTML + 100% 可编辑 PPTX。</p>
             </div>
             <div class="card-links">
               <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-ppt" target="_blank" rel="noreferrer">查看仓库 dsh-ppt ↗</a>
               <code>公司母版 1:1</code>
               <code>41 种图谱</code>
-              <code>胶片灯箱</code>
+              <code>LaTeX / PPTX</code>
             </div>
           </article>
 
           <article class="card">
             <div>
               <div class="card-meta">
-                <span class="card-badge">04 · AGENT MEMORY</span>
-                <span>★ 14 · Fork 2 · v0.19.3 · 2.1万+ 下载</span>
+                <span class="card-badge">02 · WORKBENCH</span>
+                <span>★ 59 · Fork 19 · v1.1.3 · 4.9万+ 下载</span>
+              </div>
+              <h3>dsh-email · 多账号邮件工作台</h3>
+              <p>默认「信桌」航空信叠卡分拣（1 键切经典三栏与列表），支持按域名 6 层自动识服、IMAP/POP3/SMTP、Google/Outlook OAuth 与 AgentMail 多账号、本地 SQLite 拼音通讯录、图文草稿定时发与互动鲸鱼娘信使。</p>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-email" target="_blank" rel="noreferrer">查看仓库 dsh-email ↗</a>
+              <code>信桌 v1.1</code>
+              <code>自动识服</code>
+              <code>OAuth 2.0</code>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="card-badge">03 · REACT VIDEO</span>
+                <span>★ 49 · Fork 3 · v0.13.9 · 5.1万+ 下载</span>
+              </div>
+              <h3>dsh-remotion · React 视频创作工作台</h3>
+              <p>代码驱动视频工作台，默认 OP-DSH 硬件多轨导演台（实时监看屏 / 24-LED 矩阵 / 可擦洗多轨时间轴，1 键切表单），内置官方 Remotion 技能、模板库、素材排序、Studio 预览与本地 MP4 导出。</p>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-remotion" target="_blank" rel="noreferrer">查看仓库 dsh-remotion ↗</a>
+              <code>OP-DSH 导演台</code>
+              <code>React</code>
+              <code>MP4 导出</code>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="card-badge">04 · HTML VIDEO</span>
+                <span>★ 44 · Fork 2 · v0.14.10 · 4.6万+ 下载</span>
+              </div>
+              <h3>dsh-hyperframes · HTML 视频创作工作台</h3>
+              <p>HTML / GSAP 视频创作工作台，搭载 OP-DSH 硬件多轨导演台与官方 HyperFrames 21 项技能，支持模板库、素材排序、Studio 预览、本地 MP4 导出与 13 套风格 / 8 套字体，与 dsh-remotion 双引擎互补。</p>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-hyperframes" target="_blank" rel="noreferrer">查看仓库 dsh-hyperframes ↗</a>
+              <code>OP-DSH 导演台</code>
+              <code>HTML / GSAP</code>
+              <code>MP4 导出</code>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="card-badge">05 · MEDIA TOOLKIT</span>
+                <span>★ 20 · Fork 2 · v0.7.23 · 4.7万+ 下载</span>
+              </div>
+              <h3>dsh-ffmpeg · 本机 FFmpeg 音视频处理</h3>
+              <p>封装 FFmpeg / FFprobe 常用操作：媒体探测、带时间戳分镜总览图、精准裁切拼接、微信/网页预设转码、MP4 字幕提取与烧录、抽帧与 GIF 导出，兼容 Windows 滤镜路径转义并默认绝不覆盖源文件。</p>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-ffmpeg" target="_blank" rel="noreferrer">查看仓库 dsh-ffmpeg ↗</a>
+              <code>11 项工具</code>
+              <code>分镜总览</code>
+              <code>无覆盖保护</code>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="card-badge">06 · AGENT MEMORY</span>
+                <span>★ 14 · Fork 2 · v0.20.1 · 2.4万+ 下载</span>
               </div>
               <h3>dsh-dream · 原生任务经验记忆工作台</h3>
-              <p>自动整理历史任务复盘线索，默认「叠卡」触感分拣台（左右拖拽 + Space 3D 翻面核验原文与密钥脱敏），采纳后支持预览写入 AGENTS.md 与一键回滚，供后续任务精准召回。</p>
+              <p>自动整理历史任务复盘线索，默认「叠卡」触感分拣台（左右拖拽 + Space 3D 翻面核验原文与密钥脱敏），内置混合 BM25F 检索，采纳后支持预览写入 AGENTS.md 与一键回滚，供后续任务精准召回。</p>
             </div>
             <div class="card-links">
               <a class="card-link" href="https://github.com/STARDUSTLC666/dsh-dream" target="_blank" rel="noreferrer">查看仓库 dsh-dream ↗</a>
               <code>叠卡分拣</code>
+              <code>BM25F 召回</code>
               <code>Human-Verified</code>
             </div>
           </article>
@@ -602,7 +664,8 @@
             </div>
             <div class="card-links">
               <a class="card-link" href="https://github.com/STARDUSTLC666/ai-daily-briefing" target="_blank" rel="noreferrer">查看源码仓库 ↗</a>
-              <a class="card-link" href="https://stardustlc666.github.io/" target="_blank" rel="noreferrer">查看工程验收专题页 ↗</a>
+              <code>6 道发布门禁</code>
+              <code>490+ 测试</code>
             </div>
           </article>
 
@@ -610,7 +673,7 @@
             <div>
               <div class="card-meta">
                 <span class="card-badge">BUNDLE · 一键组合套件</span>
-                <span>★ 4 · v0.14.7 · 2.5万+ 整包下载</span>
+                <span>★ 4 · v0.15.10 · 3.0万+ 整包下载</span>
               </div>
               <h3>dsh-suite · DeepSeek Harness 18 合 1 组合包</h3>
               <p>一次安装 18 个原创独立插件（含 10 个原生工作台：9 大专属非换皮交互界面 + Voice Studio，支持 13 套明亮风格与 8 套双层字体），统一版本同步、热重载清理与离线契约验收。</p>
@@ -625,32 +688,33 @@
       </section>
 
       <!-- 02. Filterable & Searchable Original Ecosystem -->
-      <section id="ecosystem" class="section" aria-labelledby="eco-title">
+      <section id="ecosystem" class="section">
         <div class="section-head">
           <div>
             <div class="section-tag">02 // ORIGINAL ECOSYSTEM MATRIX</div>
             <h2 id="eco-title">全部原创插件与系统检索</h2>
           </div>
-          <span id="repo-count" class="section-note">显示 24 / 24 个原创仓库</span>
+          <span id="repo-count" class="section-note" aria-live="polite">显示 23 / 23 个原创仓库</span>
         </div>
 
         <div class="filter-bar">
           <div class="cat-pills" role="group" aria-label="按分类筛选原创仓库">
-            <button type="button" class="cat-pill" data-cat="all" aria-pressed="true">全部原创 (24)</button>
+            <button type="button" class="cat-pill" data-cat="all" aria-pressed="true">全部原创 (23)</button>
             <button type="button" class="cat-pill" data-cat="media" aria-pressed="false">媒体、3D 与文稿 (7)</button>
             <button type="button" class="cat-pill" data-cat="work" aria-pressed="false">沟通、日程与记忆 (7)</button>
             <button type="button" class="cat-pill" data-cat="dev" aria-pressed="false">研发、桌面与安全 (8)</button>
-            <button type="button" class="cat-pill" data-cat="hub" aria-pressed="false">套件与中心 (2)</button>
+            <button type="button" class="cat-pill" data-cat="hub" aria-pressed="false">组合套件 (1)</button>
           </div>
 
-          <input id="repo-search" type="search" class="search-box" placeholder="搜索插件名、功能或语言…" aria-label="搜索原创仓库" />
+          <label for="repo-search" class="visually-hidden">搜索原创仓库</label>
+          <input id="repo-search" type="search" class="search-box" placeholder="搜索插件名、功能或语言…" />
         </div>
 
         <div id="repo-grid" class="grid-3"></div>
       </section>
 
       <!-- 03. Engineering Principles & Stack -->
-      <section id="principles" class="section" aria-labelledby="prin-title">
+      <section id="principles" class="section">
         <div class="section-head">
           <div>
             <div class="section-tag">03 // ENGINEERING PRINCIPLES</div>
@@ -682,19 +746,19 @@
           </div>
         </div>
 
-        <div class="stack-strip" aria-label="核心技术栈">
-          <code>TypeScript</code>
-          <code>JavaScript / Node.js</code>
-          <code>Python</code>
-          <code>C# / Windows UIA</code>
-          <code>React &amp; Remotion</code>
-          <code>HyperFrames &amp; GSAP</code>
-          <code>Blender / bpy</code>
-          <code>FFmpeg</code>
-          <code>Edge TTS / Whisper</code>
-          <code>SQLite / MySQL / PostgreSQL</code>
-          <code>Docker</code>
-        </div>
+        <ul class="stack-strip" role="list" aria-label="核心技术栈">
+          <li><code>TypeScript</code></li>
+          <li><code>JavaScript / Node.js</code></li>
+          <li><code>Python</code></li>
+          <li><code>C# / Windows UIA</code></li>
+          <li><code>React &amp; Remotion</code></li>
+          <li><code>HyperFrames &amp; GSAP</code></li>
+          <li><code>Blender / bpy</code></li>
+          <li><code>FFmpeg</code></li>
+          <li><code>Edge TTS / Whisper</code></li>
+          <li><code>SQLite / MySQL / PostgreSQL</code></li>
+          <li><code>Docker</code></li>
+        </ul>
       </section>
 
       <footer>
@@ -711,31 +775,30 @@
   </main>
 
   <script>
-    // 100% Verified Original Repositories of STARDUSTLC666 (isFork === false, synced 2026-11-27)
+    // 100% Verified Public Original Repositories of STARDUSTLC666 (isFork === false, synced 2026-12-07)
     const REPOS = [
-      { name: "dsh-email", ver: "v0.34.1", stars: 52, lang: "JavaScript", cat: "work", desc: "邮件工作台：默认「信桌」航空信叠卡分拣、多账号 IMAP/OAuth/AgentMail、通讯录拼音补全、图文草稿定时发与互动鲸鱼娘信使（13 风格 × 8 字体）。" },
-      { name: "dsh-ppt", ver: "v1.1.0", stars: 51, lang: "JavaScript", cat: "media", desc: "大师级演示文稿引擎与 16:9 胶片灯箱：1:1 套用公司固定母版（原生 slideMaster 直出）、三模深研与 SLOP-01..15 自修、41 种原生图谱、24 主题 / 20 范本与六端逆向 Office 导出。" },
-      { name: "dsh-remotion", ver: "v0.13.4", stars: 45, lang: "JavaScript", cat: "media", desc: "React 视频创作工作台：OP-DSH 硬件多轨导演台（监看屏 / 24-LED / 可擦洗多轨）、官方 Remotion 技能、模板库、Studio 预览与 MP4 导出。" },
-      { name: "dsh-hyperframes", ver: "v0.14.4", stars: 39, lang: "JavaScript", cat: "media", desc: "HTML 视频创作工作台：OP-DSH 硬件多轨导演台、官方 HyperFrames 23 项技能、模板库、素材排序、Studio 预览与本地 MP4 导出。" },
-      { name: "dsh-ffmpeg", ver: "v0.7.21", stars: 20, lang: "JavaScript", cat: "media", desc: "本机 FFmpeg 音视频处理 11 工具：探测、分镜总览图、裁切拼接、预设转码、字幕烧录、GIF 导出与无覆盖保护。" },
-      { name: "dsh-dream", ver: "v0.19.3", stars: 14, lang: "JavaScript", cat: "work", desc: "原生任务记忆工作台：默认「叠卡」触感分拣 + Space 3D 翻面核验原文与脱敏，支持预览写入 AGENTS.md、一键回滚与相关任务自动召回。" },
-      { name: "dsh-sql", ver: "v0.9.4", stars: 10, lang: "JavaScript", cat: "dev", desc: "安全数据库插件：原生可视化 SQL 设置面板与一键连通性测试、SQLite / MySQL / PostgreSQL 20 表并发探查、引擎级只读保护、敏感列脱敏（redactColumns）、Markdown/CSV 导出与高危 SQL 审批门。" },
-      { name: "dsh-codex-port", ver: "v0.4.24", stars: 10, lang: "JavaScript", cat: "dev", desc: "Codex 技能一键移植插件：离线预览目标路径、保留调用策略与许可、重名冲突检查与 Windows 路径适配。" },
-      { name: "dsh-calendar", ver: "v0.21.6", stars: 9, lang: "JavaScript", cat: "work", desc: "原生日历工作台：默认 Bento 卡片工作室与今日聚焦条，连接 CalDAV、月/周/议程视图拖拽改期、空闲时段查找与 ICS 冲突预览导入。" },
-      { name: "dsh-rss", ver: "v0.12.3", stars: 7, lang: "JavaScript", cat: "work", desc: "RSS / Atom 订阅工作台：默认「编辑部画报」12 栏桌面与 View Transitions 阅读单，支持先预览再订阅、多源搜索、OPML 导入导出与 AI 简报指令。" },
-      { name: "xingqiong-hub", ver: "", stars: 7, lang: "HTML", cat: "hub", desc: "星穹枢庭 · Gemini Sanctuary 零构建静态创作档案站（17 页档案、Three.js 主视觉与 Ctrl+K 星门检索）。" },
-      { name: "deepseek-computer-use", ver: "v0.3.3", stars: 6, lang: "JavaScript / C#", cat: "dev", desc: "Windows 桌面自动化插件与「电脑控制」工作台：截图、UIA 控件树、DPI 精准键鼠、/cu 直控、17 工具 + TS PTC（cua_run_code）、会话授权与操作审计。" },
-      { name: "dsh-voice", ver: "v0.11.4", stars: 6, lang: "JavaScript", cat: "media", desc: "许愿式语音插件 + 5 主题 Voice Studio：6 大场景预设、自然语言选声、目标时长校准、HTML5 交互播放器、零密钥 Edge TTS/克隆、卡拉 OK 字幕与视频直传 STT。" },
-      { name: "dsh-cite", ver: "v0.13.1", stars: 5, lang: "JavaScript", cat: "work", desc: "引文工作台：默认「文献引力星图」可拖拽画布与悬浮 Zettelkasten 索引卡，支持 DOI/BibTeX 去重、Crossref 补全、原子元数据编辑与 5 种引文导出。" },
-      { name: "dsh-suite", ver: "v0.14.7", stars: 4, lang: "JavaScript", cat: "hub", desc: "DSH 18 合 1 组合包：一次安装 18 个原创独立插件（含 10 原生工作台、13 风格 × 8 字体），统一版本同步、热重载清理与离线契约验收。" },
-      { name: "dsh-docker", ver: "v0.5.24", stars: 4, lang: "JavaScript", cat: "dev", desc: "Docker 管理插件七工具：容器与镜像巡检、日志排障、受控容器内 exec 与生命周期操作审批确认。" },
-      { name: "dsh-dingtalk", ver: "v0.4.9", stars: 3, lang: "JavaScript", cat: "work", desc: "钉钉群通知插件：向自定义群机器人发送文本与 Markdown 卡片，支持 HMAC-SHA256 加签、凭证脱敏与无打扰本地自检。" },
-      { name: "dsh-slack", ver: "v0.6.1", stars: 3, lang: "JavaScript", cat: "work", desc: "Slack 双向集成插件：频道通知、线程回复、可选 Socket Mode 双向收件箱、连接诊断与受控退避重连。" },
-      { name: "dsh-code-security", ver: "v0.10.4", stars: 2, lang: "JavaScript", cat: "dev", desc: "代码安全工作台：默认 OP-SEC 精密雷达态势仪（OLED + 24-LED 矩阵 + 代码显微舱），支持 40+ 规则静态扫描、Git 改动审查、依赖审计与 SARIF 导出。" },
-      { name: "dsh-minimal-ptc", ver: "v0.6.24", stars: 2, lang: "JavaScript", cat: "dev", desc: "极简 PTC 会话预设：精简系统提示词、Python/TS run_code 工具编排、Windows Git Bash/PowerShell 适配与宿主安全约束保留。" },
-      { name: "dsh-flakefinder", ver: "v0.5.2", stars: 1, lang: "JavaScript", cat: "dev", desc: "偶发测试诊断插件：支持 Vitest/Jest/pytest/node:test 多轮复跑、早停与并发控制、6 类根因画像、95% 置信度、工作区历史隔离与审批制隔离清单。" },
-      { name: "dsh-blender-studio", ver: "v0.5.1", stars: 0, lang: "JavaScript", cat: "media", desc: "Blender 3D 生产工作台：OP-DSH 3D 工作室、Cycles GPU 无头渲染与单启多机位摄影包、PBR 透明 GLB 网格视口 v3、原子多段补丁、6 工具 + 9 技能 + 5 套高阶范本与 Live Bridge 直控。" },
-      { name: "dsh-review", ver: "v0.5.16", stars: 0, lang: "TypeScript", cat: "dev", desc: "证据驱动代码审阅插件（@stardustlc/dsh-review）：独立上下文缺陷发现、多审阅员复核投票、快/标/深三档门禁与增量修复收敛跟踪。" },
+      { name: "dsh-ppt", ver: "v1.1.5", stars: 81, lang: "JavaScript", cat: "media", desc: "大师级演示文稿引擎与 16:9 胶片灯箱：1:1 套用公司固定母版（原生 slideMaster 直出）、LaTeX / Beamer 导入、三模深研与 SLOP-01..15 自修、41 种原生图谱、24 主题 / 20 范本与按需工具加载。" },
+      { name: "dsh-email", ver: "v1.1.3", stars: 59, lang: "JavaScript", cat: "work", desc: "邮件工作台：默认「信桌」航空信叠卡分拣、按域名 6 层自动识服、多账号 IMAP/OAuth/AgentMail、本地 SQLite 拼音通讯录、图文草稿定时发与互动鲸鱼娘信使（13 风格 × 8 字体）。" },
+      { name: "dsh-remotion", ver: "v0.13.9", stars: 49, lang: "JavaScript", cat: "media", desc: "React 视频创作工作台：OP-DSH 硬件多轨导演台（监看屏 / 24-LED / 可擦洗多轨）、官方 Remotion 技能、模板库、Studio 预览与本地 MP4 导出。" },
+      { name: "dsh-hyperframes", ver: "v0.14.10", stars: 44, lang: "JavaScript", cat: "media", desc: "HTML 视频创作工作台：OP-DSH 硬件多轨导演台、官方 HyperFrames 21 项技能、模板库、素材排序、Studio 预览与本地 MP4 导出。" },
+      { name: "dsh-ffmpeg", ver: "v0.7.23", stars: 20, lang: "JavaScript", cat: "media", desc: "本机 FFmpeg 音视频处理 11 工具：媒体探测、分镜总览图、裁切拼接、预设转码、MP4 字幕提取与烧录、GIF 导出与无覆盖保护。" },
+      { name: "dsh-dream", ver: "v0.20.1", stars: 14, lang: "JavaScript", cat: "work", desc: "原生任务记忆工作台：默认「叠卡」触感分拣 + Space 3D 翻面核验原文与脱敏，内置混合 BM25F 检索，支持预览写入 AGENTS.md、一键回滚与相关任务自动召回。" },
+      { name: "dsh-calendar", ver: "v0.21.13", stars: 11, lang: "JavaScript", cat: "work", desc: "原生日历工作台：默认 Bento 卡片工作室与今日聚焦条，连接 CalDAV、月/周/议程视图拖拽改期、侧栏分日历开关、移动端单列触控适配与 ICS 冲突预览导入。" },
+      { name: "dsh-sql", ver: "v0.9.5", stars: 10, lang: "JavaScript", cat: "dev", desc: "安全数据库插件：原生可视化 SQL 设置面板与一键连通性测试、SQLite / MySQL / PostgreSQL 20 表并发探查、引擎级只读保护、敏感列脱敏（redactColumns）、Markdown/CSV 导出与高危 SQL 审批门。" },
+      { name: "dsh-codex-port", ver: "v0.4.25", stars: 10, lang: "JavaScript", cat: "dev", desc: "Codex 技能一键移植插件：离线预览目标路径、保留调用策略与许可、重名冲突检查与 Windows 路径适配。" },
+      { name: "dsh-rss", ver: "v0.13.0", stars: 8, lang: "JavaScript", cat: "work", desc: "RSS / Atom 订阅工作台：默认「编辑部画报」12 栏桌面与 View Transitions 阅读单，支持先预览再订阅、按源 SOCKS5/HTTP 代理、多源搜索、OPML 导入导出与 AI 简报指令。" },
+      { name: "dsh-cite", ver: "v0.14.0", stars: 6, lang: "JavaScript", cat: "work", desc: "学术引文工作台：默认「文献引力星图」可拖拽画布与悬浮 Zettelkasten 索引卡，支持 DOI/BibTeX 去重、Crossref 缓存核查补全、标准校验与 GB/T 7714 等 5 种引文导出。" },
+      { name: "dsh-voice", ver: "v0.11.5", stars: 6, lang: "JavaScript", cat: "media", desc: "许愿式语音插件 + 5 主题 Voice Studio：6 大场景预设、自然语言选声、目标时长校准、HTML5 交互播放器、零密钥 Edge TTS/克隆、卡拉 OK 字幕与视频直传 STT。" },
+      { name: "deepseek-computer-use", ver: "v0.4.0", stars: 6, lang: "JavaScript / C#", cat: "dev", desc: "Windows 桌面自动化插件与「电脑控制」工作台：窗口/区域截图、UIA 控件树、千分比精准键鼠、Protocol 4 控件检索、18 工具 + DSH CUA 0.2.3 接口对齐、Full Access 确认门禁与操作审计。" },
+      { name: "dsh-suite", ver: "v0.15.10", stars: 4, lang: "JavaScript", cat: "hub", desc: "DSH 18 合 1 组合包：一次安装 18 个原创独立插件（含 10 原生工作台、13 风格 × 8 字体），统一版本同步、热重载清理与离线契约验收。" },
+      { name: "dsh-slack", ver: "v0.7.0", stars: 4, lang: "JavaScript", cat: "work", desc: "Slack 双向集成插件：频道通知、线程回复、可选 Socket Mode 双向收件箱、新消息唤醒定时任务触发器与受控退避重连。" },
+      { name: "dsh-docker", ver: "v0.5.25", stars: 4, lang: "JavaScript", cat: "dev", desc: "Docker 管理插件七工具：容器与镜像巡检、日志排障、受控容器内 exec 与生命周期操作审批确认。" },
+      { name: "dsh-dingtalk", ver: "v0.4.10", stars: 3, lang: "JavaScript", cat: "work", desc: "钉钉群通知插件：向自定义群机器人发送文本与 Markdown 卡片，支持 HMAC-SHA256 加签、凭证脱敏与无打扰本地自检。" },
+      { name: "dsh-blender-studio", ver: "v0.6.1", stars: 2, lang: "JavaScript", cat: "media", desc: "Blender 3D 生产工作台：OP-DSH 3D 工作室、工作流录制与跨工程配方回放、Cycles GPU 自动回退、单启多机位批渲、PBR 透明 GLB 视口 v3、7 工具 + 9 技能 + 5 套 QC-3D 100/A 高阶机械范本与 Live Bridge。" },
+      { name: "dsh-code-security", ver: "v0.10.5", stars: 2, lang: "JavaScript", cat: "dev", desc: "代码安全工作台：默认 OP-SEC 精密雷达态势仪（OLED + 24-LED 矩阵 + 代码显微舱），支持 40+ 规则静态扫描、Git 改动审查、依赖审计与 SARIF 导出。" },
+      { name: "dsh-minimal-ptc", ver: "v0.6.25", stars: 2, lang: "JavaScript", cat: "dev", desc: "极简 PTC 会话预设：精简系统提示词、Python/TS run_code 工具编排、Windows Git Bash/PowerShell 适配与宿主安全约束保留。" },
+      { name: "dsh-flakefinder", ver: "v0.5.3", stars: 1, lang: "JavaScript", cat: "dev", desc: "偶发测试诊断插件：支持 Vitest/Jest/pytest/node:test 多轮复跑、早停与并发控制、6 类根因画像、95% 置信度、工作区历史隔离与审批制隔离清单。" },
+      { name: "dsh-review", ver: "v0.5.17", stars: 0, lang: "TypeScript", cat: "dev", desc: "证据驱动代码审阅插件（@stardustlc/dsh-review）：独立上下文缺陷发现、多审阅员复核投票、快/标/深三档门禁与增量修复收敛跟踪。" },
       { name: "ai-daily-briefing", ver: "v0.2.0", stars: 0, lang: "Python", cat: "media", desc: "证据优先、可审计的 AI 新闻视频流水线：官方源回溯、事实冻结、本地 Web 审稿台、Editorial Newsroom 渲染与 6 道发布门禁。" }
     ];
 
