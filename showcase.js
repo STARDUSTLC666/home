@@ -13,8 +13,8 @@ play.onclick = async () => {
     player.controls = true
     await player.play()
     player.focus({ preventScroll: true })
-  } catch {
-    if (player.paused && $('#film').hidden) return
+  } catch (error) {
+    if (error.name === 'AbortError' && player.paused) return
     play.hidden = true
     $('#film .notes p').textContent = '浏览器无法播放这段短片，可以下载 MP4 在本机观看。'
   }
@@ -25,6 +25,7 @@ player.addEventListener('play', () => {
 player.addEventListener('ended', () => {
   player.controls = false
   play.hidden = false
+  player.load()
 })
 
 const stories = [
@@ -93,7 +94,11 @@ function update() {
   last = 0
   button.setAttribute('aria-label', paused ? '继续旋转' : '暂停旋转')
   button.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause')
-  if (document.hidden || !visible || $('#orbit').hidden || document.querySelector('dialog[open]')) return
+  if (document.hidden || document.querySelector('dialog[open]')) {
+    if (!player.paused) player.pause()
+    return
+  }
+  if (!visible || $('#orbit').hidden) return
   if (paused) paint()
   else frame = requestAnimationFrame(step)
 }
@@ -112,10 +117,7 @@ new MutationObserver(() => {
 for (const dialog of document.querySelectorAll('dialog')) {
   new MutationObserver(update).observe(dialog, { attributes: true, attributeFilter: ['open'] })
 }
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) player.pause()
-  update()
-})
+document.addEventListener('visibilitychange', update)
 tints.forEach((button, index) => {
   button.onclick = () => {
     palette = index
