@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384">
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#ffe3ce"/><stop offset="1" stop-color="#ffab88"/></linearGradient><linearGradient id="art" x2="1" y2="1"><stop stop-color="#e75034"/><stop offset="1" stop-color="#9b2d2b"/></linearGradient><linearGradient id="soft" x2="1" y2="1"><stop stop-color="#ffe3ce"/><stop offset="1" stop-color="#e75034"/></linearGradient><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f1f5ff"/></linearGradient>
+    <filter id="shadow" x="-65%" y="-55%" width="230%" height="250%">
+      <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#9b2d2b" flood-opacity=".29"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#9b2d2b" flood-opacity=".14"/>
+    </filter>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#e75034" opacity=".24"/>
+    </pattern>
+    <clipPath id="crop"><rect x="0" y="0" width="640" height="384" rx="23" fill="white" /></clipPath>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect x="0" y="0" width="640" height="384" rx="0" fill="url(#base)" />
+    <circle cx="575" cy="398" r="265" fill="#e75034" opacity=".1"/>
+    <circle cx="5" cy="-56" r="273" fill="white" opacity=".18"/>
+    <rect x="0" y="0" width="640" height="384" rx="0" fill="url(#grid)" />
+    <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".68" transform="rotate(-13 320 192)">
+      <ellipse cx="320" cy="192" rx="270" ry="108"/>
+      <ellipse cx="320" cy="192" rx="325" ry="146" stroke-dasharray="5 9"/>
+    </g>
+    <g transform="translate(99 99) scale(1.18)"><path d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1-14 0" fill="white" /></g><g transform="translate(545 260) scale(0.91)"><path d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1-14 0" fill="white" /></g><circle cx="114" cy="287" r="5" fill="#fffdf8"/><circle cx="506" cy="52" r="5" fill="#fffdf8"/>
+    <g filter="url(#shadow)"><g transform="rotate(10 320 192)"><rect x="178" y="87" width="303" height="214" rx="14" fill="#c55042" /></g><g transform="rotate(3 320 192)"><rect x="170" y="79" width="310" height="216" rx="14" fill="#ffba89" stroke="#fff1d7" stroke-width="4"/></g><g transform="rotate(-8 320 192)"><rect x="149" y="79" width="318" height="211" rx="13" fill="url(#paper)" />
+      <defs><clipPath id="slide"><rect x="159" y="89" width="298" height="191" rx="8" fill="white" /></clipPath>
+      <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ff7553"/><stop offset="1" stop-color="#ffdeb4"/></linearGradient></defs>
+      <g clip-path="url(#slide)"><rect x="156" y="88" width="305" height="198" rx="5" fill="url(#sunset)" />
+      <circle cx="365" cy="183" r="53" fill="#fff1be"/>
+      <path d="M148 243L254 167L322 220L368 195L460 259V300H148Z" fill="#e66040" />
+      <path d="M150 255L249 214L321 241L409 184L480 228V285H150Z" fill="#aa3d3a" />
+      <path d="M140 256Q244 212 335 251T469 245V286H140Z" fill="#5c2e4b" />
+      <rect x="185" y="116" width="99" height="10" rx="5" fill="#fffde9" /><rect x="185" y="135" width="64" height="10" rx="5" fill="#fffde9" /><g transform="translate(395 123) scale(0.7)"><path d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1-14 0" fill="white" /></g>
+      </g>
+      <rect x="374" y="224" width="112" height="77" rx="12" fill="#fffdf8" /><rect x="394" y="259" width="14" height="26" rx="4" fill="#ffab88" /><rect x="423" y="249" width="14" height="36" rx="4" fill="#ff905b" /><rect x="452" y="237" width="14" height="48" rx="4" fill="#e75034" /></g></g>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384">
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#e3dbff"/><stop offset="1" stop-color="#b5a1fb"/></linearGradient><linearGradient id="art" x2="1" y2="1"><stop stop-color="#8159db"/><stop offset="1" stop-color="#4930ac"/></linearGradient><linearGradient id="soft" x2="1" y2="1"><stop stop-color="#e3dbff"/><stop offset="1" stop-color="#8159db"/></linearGradient><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f1f5ff"/></linearGradient>
+    <filter id="shadow" x="-65%" y="-55%" width="230%" height="250%">
+      <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#4930ac" flood-opacity=".29"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#4930ac" flood-opacity=".14"/>
+    </filter>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#8159db" opacity=".24"/>
+    </pattern>
+    <clipPath id="crop"><rect x="0" y="0" width="640" height="384" rx="23" fill="white" /></clipPath>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect x="0" y="0" width="640" height="384" rx="0" fill="url(#base)" />
+    <circle cx="575" cy="398" r="265" fill="#8159db" opacity=".1"/>
+    <circle cx="5" cy="-56" r="273" fill="white" opacity=".18"/>
+    <rect x="0" y="0" width="640" height="384" rx="0" fill="url(#grid)" />
+    <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".68" transform="rotate(-13 320 192)">
+      <ellipse cx="320" cy="192" rx="270" ry="108"/>
+      <ellipse cx="320" cy="192" rx="325" ry="146" stroke-dasharray="5 9"/>
+    </g>
+    <g transform="translate(99 99) scale(1.18)"><path d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1-14 0" fill="white" /></g><g transform="translate(545 260) scale(0.91)"><path d="M-14 0Q-1 -1 0 -17Q1 -1 14 0Q1 1 0 17Q-1 1-14 0" fill="white" /></g><circle cx="114" cy="287" r="5" fill="#fffdf8"/><circle cx="506" cy="52" r="5" fill="#fffdf8"/>
+    <g filter="url(#shadow)"><g transform="rotate(-6 320 192)">
+    <rect x="177" y="114" width="280" height="191" rx="15" fill="#1a204a" />
+    <rect x="177" y="113" width="280" height="37" rx="4" fill="#312e63" />
+    <path d="M206 114h25l-22 36h-25Z" fill="url(#paper)" /><path d="M259 114h25l-22 36h-25Z" fill="url(#paper)" /><path d="M312 114h25l-22 36h-25Z" fill="url(#paper)" /><path d="M365 114h25l-22 36h-25Z" fill="url(#paper)" /><path d="M418 114h25l-22 36h-25Z" fill="url(#paper)" />
+    <g transform="rotate(-9 177 111)"><rect x="174" y="79" width="285" height="34" rx="7" fill="#1a204a" /><path d="M184 79h25l23 34h-25Z" fill="url(#paper)" /><path d="M238 79h25l23 34h-25Z" fill="url(#paper)" /><path d="M292 79h25l23 34h-25Z" fill="url(#paper)" /><path d="M346 79h25l23 34h-25Z" fill="url(#paper)" /><path d="M400 79h25l23 34h-25Z" fill="url(#paper)" /></g>
+    <circle cx="192" cy="109" r="15" fill="#686392"/><circle cx="192" cy="109" r="7" fill="#fffdf8"/>
+    <rect x="188" y="162" width="258" height="132" rx="9" fill="url(#art)" />
+    <path d="M301 195Q292 190 292 201V257Q292 268 302 262L352 233Q361 228 351 223Z" fill="url(#paper)" />
+    <rect x="395" y="248" width="96" height="58" rx="14" fill="#fffdf8" />
+    <rect x="411" y="270.5" width="4.3" height="13" rx="2" fill="#8159db" /><rect x="418.5" y="264.5" width="4.3" height="25" rx="2" fill="#8159db" /><rect x="426" y="268.5" width="4.3" height="17" rx="2" fill="#8159db" /><rect x="433.5" y="260" width="4.3" height="34" rx="2" fill="#8159db" /><rect x="441" y="268" width="4.3" height="18" rx="2" fill="#8159db" /><rect x="448.5" y="262.5" width="4.3" height="29" rx="2" fill="#8159db" /><rect x="456" y="265" width="4.3" height="24" rx="2" fill="#8159db" /><rect x="463.5" y="271" width="4.3" height="12" rx="2" fill="#8159db" /><rect x="471" y="273.5" width="4.3" height="7" rx="2" fill="#8159db" /></g></g>
+  </g>
+</svg>
