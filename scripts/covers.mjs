@@ -7,8 +7,7 @@ function write(name, text) {
 }
 const line = (d, color, width = 1, opacity = 1) =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" opacity="${opacity}"/>`
-// Reproducible project covers. The common 5:3 canvas is also used for the small
-// illustrations in the profile README.
+// Reproducible thumbnails for the searchable index.
 const palettes = {
   ppt: ['#ffe3ce', '#ffab88', '#e75034', '#9b2d2b'],
   email: ['#dff4ff', '#88bfff', '#427bea', '#253f9f'],
@@ -18,6 +17,8 @@ const palettes = {
   voice: ['#ffe4f3', '#f1a4bd', '#ee477c', '#aa315e'],
   rss: ['#fff0cb', '#ffca72', '#f29323', '#ad4f05'],
   hyperframes: ['#d2eeff', '#86c9dc', '#339eb5', '#155378'],
+  ffmpeg: ['#d8faf0', '#7dd3bd', '#198e78', '#0b584e'],
+  dream: ['#ffe4f1', '#eca3d3', '#aa4eab', '#56337d'],
 }
 const box = (x, y, w, h, r, color, extra = '') =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}" ${extra}/>`
@@ -204,6 +205,40 @@ function hyperframes(c, d, b) {
       path('M426 250l31 18-31 18Z', white),
   )
 }
-const illustrations = { ppt, email, remotion, calendar, cite, voice, rss, hyperframes }
+function ffmpeg(c, d, b) {
+  return tilt(
+    -6,
+    box(151, 86, 334, 212, 24, ink) +
+      box(166, 103, 304, 54, 9, art) +
+      box(166, 168, 144, 47, 8, '#55cca6') +
+      box(319, 168, 151, 47, 8, paper) +
+      box(166, 226, 304, 52, 8, '#27445a') +
+      repeat(38, (i) => {
+        const h = 5 + 30 * Math.abs(Math.sin(i * 0.72) * Math.cos(i / 4))
+        return box(180 + i * 7.4, 252 - h / 2, 4, h, 2, b)
+      }) +
+      repeat(7, (i) => box(180 + i * 40, 115, 30, 29, 4, b)) +
+      box(287, 88, 5, 199, 2, '#ffcb74') +
+      path('M273 82h33v14l-16 14-17-14Z', '#ffcb74') +
+      dot(455, 248, 58, paper) +
+      path('M425 220l30 28-30 28v-17l12-11-12-11ZM453 220l30 28-30 28v-17l12-11-12-11Z', c),
+  )
+}
+function dream(c, d, b) {
+  return tilt(
+    -6,
+    box(181, 126, 260, 184, 18, d) +
+      box(181, 110, 260, 190, 18, paper) +
+      box(181, 91, 260, 194, 18, art) +
+      box(210, 91, 9, 194, 0, '#ffffff54') +
+      path('M352 232h43v87l-21-18-22 18Z', '#ffc484') +
+      path('M339 118a65 65 0 1 0 52 90 59 59 0 0 1-52-90Z', '#ffde96') +
+      glint(385, 151, 1.45) +
+      glint(270, 129, 0.64) +
+      glint(470, 74, 1.9) +
+      dot(419, 124, 5, white),
+  )
+}
+const illustrations = { ppt, email, remotion, calendar, cite, voice, rss, hyperframes, ffmpeg, dream }
 
 for (const [id, draw] of Object.entries(illustrations)) write(id, cover(id, draw))

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="252" viewBox="648 -48 504 252" preserveAspectRatio="none">
+    <defs>
+    <linearGradient id="sky" x2="0%" y2="100%"><stop offset="0%" stop-color="#0e1751" stop-opacity="1"/><stop offset="26%" stop-color="#1e428f" stop-opacity="1"/><stop offset="56%" stop-color="#637bd0" stop-opacity="1"/><stop offset="77%" stop-color="#d18ac4" stop-opacity="1"/><stop offset="91%" stop-color="#ffab98" stop-opacity="1"/><stop offset="100%" stop-color="#ffe7ae" stop-opacity="1"/></linearGradient>
+    <radialGradient id="afterglow"><stop offset="0%" stop-color="#fffbd4" stop-opacity="1"/><stop offset="18%" stop-color="#ffdda1" stop-opacity="0.95"/><stop offset="48%" stop-color="#ff8c81" stop-opacity="0.53"/><stop offset="100%" stop-color="#fa508e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue"><stop offset="0%" stop-color="#02cdff" stop-opacity="0.59"/><stop offset="100%" stop-color="#4285ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shade" x2="100%" y2="0%"><stop offset="0%" stop-color="#09143c" stop-opacity="0.68"/><stop offset="48%" stop-color="#101c52" stop-opacity="0.28"/><stop offset="100%" stop-color="#161959" stop-opacity="0"/></linearGradient>
+    <radialGradient id="star"><stop offset="0%" stop-color="white" stop-opacity="1"/><stop offset="8%" stop-color="#acffff" stop-opacity="0.98"/><stop offset="25%" stop-color="#57d7ff" stop-opacity="0.75"/><stop offset="100%" stop-color="#4c85ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trail" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="8%" stop-color="#a5ffff" stop-opacity="1"/><stop offset="40%" stop-color="#65e0ff" stop-opacity="0.92"/><stop offset="100%" stop-color="#408eff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="trailRose" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff7ef" stop-opacity="1"/><stop offset="21%" stop-color="#ffa6eb" stop-opacity="1"/><stop offset="93%" stop-color="#f276ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ridge" x2="0%" y2="100%"><stop offset="0%" stop-color="#7365ad" stop-opacity="1"/><stop offset="65%" stop-color="#be77a9" stop-opacity="1"/><stop offset="100%" stop-color="#f1a296" stop-opacity="1"/></linearGradient>
+    <linearGradient id="sea" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffc38f" stop-opacity="1"/><stop offset="13%" stop-color="#cb94ba" stop-opacity="1"/><stop offset="40%" stop-color="#797cca" stop-opacity="1"/><stop offset="68%" stop-color="#355ca4" stop-opacity="1"/><stop offset="100%" stop-color="#153660" stop-opacity="1"/></linearGradient>
+    <radialGradient id="warm"><stop offset="0%" stop-color="#ffe5a0" stop-opacity="1"/><stop offset="25%" stop-color="#ffad72" stop-opacity="0.6"/><stop offset="100%" stop-color="#ff8166" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2="0%" y2="100%"><stop offset="0%" stop-color="#f79c68" stop-opacity="1"/><stop offset="35%" stop-color="#ffe0a0" stop-opacity="1"/><stop offset="100%" stop-color="#ffbd77" stop-opacity="1"/></linearGradient>
+    <path id="spark" d="M0-10Q.9-1.1 7 0Q.9 1.1 0 10Q-.9 1.1-7 0Q-.9-1.1 0-10" fill="#fffff4"/>
+
+  </defs><g class="comet">
+    <path d="M736 143Q946 59 1134-36Q917 78 742 145Z" fill="url(#trail)" opacity="0.45"/>
+    <path d="M736 143Q961 48 1121-29Q928 72 736 143Z" fill="url(#trail)" opacity="1"/>
+    <path d="M736 143Q887 95 1130-27Q909 91 736 143Z" fill="url(#trailRose)" opacity="1"/>
+    <path d="M751 137Q872 92 1100-18" fill="none" stroke="url(#trail)" stroke-width="1.4" opacity="1"/>
+    <path d="M775 118L1042 4" fill="none" stroke="url(#trail)" stroke-width="0.8" opacity="0.85"/>
+    <path d="M819 123L1128-16" fill="none" stroke="url(#trailRose)" stroke-width="1.1" opacity="0.78"/>
+    <circle cx="736" cy="143" r="45" fill="url(#star)"/>
+    <path d="M736 117Q737 141 760 143Q737 144 736 169Q735 144 712 143Q735 141 736 117Z" fill="#fffbe3"/>
+    <path d="M666 170L756 135" stroke="white" stroke-width=".9" opacity=".72"/>
+    <g class="glint"><circle cx="736" cy="143" r="8" fill="#fffef4"/></g>
+  </g>
+  </svg>

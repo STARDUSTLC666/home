@@ -1,13 +1,10 @@
-import { projects } from './projects.js'
+import { projects } from './projects.js?v=orbit'
 
 const $ = (selector) => document.querySelector(selector)
 const github = 'https://github.com/STARDUSTLC666/'
 const groups = { all: '全部', media: '影音与文稿', work: '办公与阅读', dev: '开发与桌面', hub: '插件套件' }
 const repoIcons = {
   'dsh-suite': 'box',
-  'ai-daily-briefing': 'news',
-  'dsh-ffmpeg': 'film',
-  'dsh-dream': 'moon',
   'dsh-blender-studio': 'model',
   'dsh-dingtalk': 'bell',
   'dsh-slack': 'chat',
@@ -65,7 +62,7 @@ function displayOptions() {
   const isDark = html.dataset.theme === 'dark'
   const paused = html.dataset.paused === 'true'
   theme.title = isDark ? '切换到浅色' : '切换到深色'
-  motion.title = paused ? '播放星空动效' : '暂停星空动效'
+  motion.title = paused ? '播放网页动效' : '暂停网页动效'
   theme.setAttribute('aria-label', theme.title)
   motion.setAttribute('aria-label', motion.title)
 }
@@ -107,53 +104,49 @@ document.addEventListener('focusin', (e) => {
   if (!e.target.closest('.nav')) showMenu(false)
 })
 
+const hero = $('.hero')
+const scene = $('.scene')
+new IntersectionObserver(([entry]) => {
+  scene.classList.toggle('away', !entry.isIntersecting)
+}).observe(hero)
+document.addEventListener('visibilitychange', () => scene.classList.toggle('away-tab', document.hidden))
+
+// A small, optional meteor shower on a tap in the illustration.
+hero.addEventListener('click', (event) => {
+  if (html.dataset.paused === 'true' || event.target.closest('nav,button,a') || !event.detail) return
+  const bounds = scene.getBoundingClientRect()
+  const y = event.clientY - bounds.top
+  if (y > bounds.height * 0.72) return
+  const shooting = create('div', null, 'wish')
+  shooting.style.left = event.clientX - bounds.left + 'px'
+  shooting.style.top = y + 'px'
+  scene.querySelector('.wish')?.remove()
+  scene.append(shooting)
+  shooting.addEventListener('animationend', () => shooting.remove(), { once: true })
+})
+
 const gallery = $('#gallery')
-const featured = projects.filter((p) => p.cover)
-for (const p of featured) {
-  const el = $('#card').content.firstElementChild.cloneNode(true)
-  el.href = '#project/' + p.id
-  el.querySelector('img').src = 'assets/' + p.cover + '.svg'
-  el.querySelector('h3').append(p.title, icon('arrow'))
-  el.querySelector('p').textContent = p.summary
-  gallery.append(el)
+const ranks = projects.filter((p) => p.stars)
+function displayFeatured(rows) {
+  const content = document.createDocumentFragment()
+  for (const [index, p] of rows.entries()) {
+    const el = $('#card').content.firstElementChild.cloneNode(true)
+    el.href = '#project/' + p.id
+    const img = el.querySelector('img')
+    el.dataset.art = p.cover || 'code'
+    if (p.cover) img.src = 'screens/' + p.cover + '.png'
+    else img.replaceWith(icon(repoIcons[p.id]))
+    el.querySelector('small').textContent =
+      String(index + 1).padStart(2, '0') + ' / ' + (p.label || p.lang.toUpperCase())
+    el.querySelector('h3').textContent = p.id
+    el.querySelector('p').textContent = p.headline || p.title
+    el.querySelector('.star-count b').textContent = p.count
+    el.querySelector('.star-count').setAttribute('aria-label', p.count + ' 个 GitHub 星标')
+    content.append(el)
+  }
+  gallery.replaceChildren(content)
 }
-const visibleCount = () =>
-  Math.max(1, Math.floor(gallery.clientWidth / gallery.firstElementChild.clientWidth))
-function galleryStart() {
-  const first = gallery.children[0],
-    second = gallery.children[1]
-  return Math.max(
-    0,
-    Math.min(
-      featured.length - visibleCount(),
-      Math.round(gallery.scrollLeft / (second.offsetLeft - first.offsetLeft)),
-    ),
-  )
-}
-function positionGallery() {
-  const index = galleryStart(),
-    count = visibleCount()
-  $('#gallery-position').textContent =
-    (count > 1 ? `${index + 1}–${index + count}` : index + 1) + ' / ' + featured.length
-  $('#prev').disabled = index === 0
-  $('#next').disabled = index + count >= featured.length
-}
-function step(n) {
-  const count = visibleCount()
-  const start = galleryStart()
-  const target = n < 0 ? Math.floor((start - 1) / count) * count : (Math.floor(start / count) + 1) * count
-  const index = Math.min(featured.length - count, Math.max(0, target))
-  gallery.scrollTo({
-    left: gallery.children[index].offsetLeft - gallery.children[0].offsetLeft,
-    behavior: html.dataset.paused === 'true' ? 'instant' : 'smooth',
-  })
-  positionGallery()
-}
-gallery.addEventListener('scroll', positionGallery, { passive: true })
-new ResizeObserver(positionGallery).observe(gallery)
-$('#prev').onclick = () => step(-1)
-$('#next').onclick = () => step(1)
-positionGallery()
+displayFeatured(ranks.map((p) => ({ ...p, count: p.stars })).sort((a, b) => b.count - a.count))
 
 const search = $('#repo-search')
 const clear = $('#clear')
@@ -282,7 +275,8 @@ function preview(p) {
   const fig = create('figure')
   const img = create('img')
   img.src = 'screens/' + p.cover + '.png'
-  img.alt = p.title + '的 DeepSeek Harness 工作台'
+  const sheet = p.id === 'dsh-ffmpeg'
+  img.alt = sheet ? 'FFmpeg 从短片《星环》提取的九格分镜总览' : p.title + '的 DeepSeek Harness 工作台'
   const enlarge = action(
     '',
     () => {
@@ -293,9 +287,14 @@ function preview(p) {
     },
     'screenshot',
   )
-  enlarge.setAttribute('aria-label', '放大工作台截图')
+  enlarge.setAttribute('aria-label', sheet ? '放大分镜总览' : '放大工作台截图')
   enlarge.append(img, icon('expand'))
-  fig.append(enlarge, create('figcaption', 'DSH Web 实际界面 · 示例数据'))
+  const caption = sheet
+    ? 'dsh-ffmpeg · 《星环》分镜总览'
+    : p.id === 'dsh-dream'
+      ? 'Dream 0.15.1 工作台 · 示例数据'
+      : 'DSH Web 实际界面 · 示例数据'
+  fig.append(enlarge, create('figcaption', caption))
   return fig
 }
 const readings = new Map()
@@ -320,10 +319,31 @@ function publicData(url) {
   }
   return readings.get(url)
 }
+const repoURL = 'https://api.github.com/users/STARDUSTLC666/repos?type=owner&per_page=100'
+async function refreshStars() {
+  const data = await publicData(repoURL)
+  if (!Array.isArray(data)) return
+  const counts = new Map(data.map((r) => [r.name, r.stargazers_count]))
+  if (!projects.every((p) => Number.isSafeInteger(counts.get(p.id)))) return
+  const rows = projects
+    .map((p) => ({ ...p, count: counts.get(p.id) }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6)
+  if (rows.every((p, i) => gallery.children[i]?.hash === '#project/' + p.id)) {
+    rows.forEach((p, i) => {
+      const badge = gallery.children[i].querySelector('.star-count')
+      badge.querySelector('b').textContent = p.count
+      badge.setAttribute('aria-label', p.count + ' 个 GitHub 星标')
+    })
+  } else if (!gallery.contains(document.activeElement)) displayFeatured(rows)
+  else return
+  $('#star-status').textContent = 'GitHub 星标'
+}
+refreshStars()
 async function showActivity(p, scope) {
   // Use a single unauthenticated GitHub request across all dialogs.
   try {
-    const repos = await publicData('https://api.github.com/users/STARDUSTLC666/repos?type=owner&per_page=100')
+    const repos = await publicData(repoURL)
     if (!Array.isArray(repos)) return
     const entry = repos.find((r) => r.name === p.id)
     if (!Number.isSafeInteger(entry?.stargazers_count)) return
@@ -374,6 +394,16 @@ function openProject(p) {
   panel.append(create('h3', '开始使用'), create('p', p.tip))
   if (p.pkg) panel.append(...installation(p))
   const actions = create('div', null, 'buttons')
+  if (['dsh-remotion', 'dsh-ffmpeg', 'dsh-ppt'].includes(p.id)) {
+    const slides = p.id === 'dsh-ppt'
+    const sample = create('a', slides ? '翻阅分镜稿' : '观看短片', 'inline-link')
+    sample.href = slides ? '#slides' : '#film'
+    sample.onclick = () => {
+      detail.close()
+      lastTrigger = null
+    }
+    title.after(sample)
+  }
   const repo = external('查看源码', github + p.id, 'btn solid')
   repo.prepend(icon('github'))
   repo.append(icon('external'))

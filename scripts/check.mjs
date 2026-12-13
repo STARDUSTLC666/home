@@ -27,8 +27,26 @@ for (const [, href] of html.matchAll(/href="(#[^"]+)"/g)) {
   if (href.startsWith('#project/')) assert(ids.has(href.slice(9)), href)
   else assert(html.includes('id="' + href.slice(1) + '"'), href)
 }
-for (const [, url] of html.matchAll(/(?:href|src)="((?:assets\/|style\.css|app\.js)[^"]*)"/g))
+for (const [, url] of html.matchAll(
+  /(?:href|src|poster)="((?:assets\/|examples\/|style\.css|app\.js|showcase\.js)[^"]*)"/g,
+))
   assert(fs.statSync(new URL(url, dir)).isFile(), url)
+const top = projects.filter((p) => p.stars)
+assert.equal(top.length, 6)
+for (const p of top) {
+  assert(Number.isInteger(p.stars) && p.stars > 0)
+  assert(read('assets/' + p.id.slice(4) + '.svg').includes('<svg'))
+}
+for (let page = 1; page <= 5; page++) {
+  assert(fs.statSync(new URL('examples/slide-' + page + '.jpg', dir)).size > 0)
+}
+for (const [file, offset, signature] of [
+  ['orbit.mp4', 4, 'ftyp'],
+  ['orbit.pptx', 0, 'PK'],
+]) {
+  const buf = fs.readFileSync(new URL('examples/' + file, dir))
+  assert.equal(buf.toString('ascii', offset, offset + signature.length), signature)
+}
 console.log(
   'Checked',
   projects.length,

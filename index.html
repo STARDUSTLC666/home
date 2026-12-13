@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#0b1440" />
-    <title>STARDUST · DeepSeek Harness 插件与 AI 日报</title>
+    <title>STARDUST · DeepSeek Harness 插件与作品</title>
     <meta
       name="description"
       content="STARDUST 的个人作品集。浏览 DeepSeek Harness 插件的真实界面，按用途查找工具，获取源码和安装命令。"
@@ -13,11 +13,11 @@
     <link rel="canonical" href="https://stardustlc666.github.io/home/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="STARDUST · 个人作品集" />
-    <meta property="og:description" content="DeepSeek Harness 插件、AI 日报和我的开源项目。" />
+    <meta property="og:description" content="浏览高星插件、观看《星环》短片，或下载可编辑的分镜稿。" />
     <meta property="og:url" content="https://stardustlc666.github.io/home/" />
-    <meta property="og:image" content="https://stardustlc666.github.io/home/assets/preview.png" />
+    <meta property="og:image" content="https://stardustlc666.github.io/home/assets/preview.png?v=orbit" />
     <link rel="icon" href="assets/star.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/shore.svg" as="image" />
+    <link rel="preload" href="assets/shore.svg?v=orbit" as="image" />
     <script>
       try {
         const scheme = localStorage.getItem('color-scheme')
@@ -28,8 +28,9 @@
         )
       } catch {}
     </script>
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=orbit" />
+    <script type="module" src="app.js?v=orbit"></script>
+    <script type="module" src="showcase.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到主要内容</a>
@@ -50,7 +51,14 @@
       <symbol id="i-moon" viewBox="0 0 24 24">
         <path d="M20.8 14.2A9.1 9.1 0 1 1 9.8 3a7.6 7.6 0 0 0 11 11.2ZM17 3v5m-2.5-2.5h5" />
       </symbol>
-      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 1.5l3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.4-6.6-3.5-6.6 3.5 1.3-7.4-5.4-5.2 7.4-1.1Z"
+        />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
@@ -78,9 +86,6 @@
         <path d="m8 16 8-8M10 6l1.7-1.7a5.66 5.66 0 0 1 8 8L18 14M6 10l-1.7 1.7a5.66 5.66 0 0 0 8 8L14 18" />
       </symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6" /></symbol>
-      <symbol id="i-news" viewBox="0 0 24 24">
-        <path d="M3 5h14v14H5a2 2 0 0 1-2-2zM17 9h4v8a2 2 0 0 1-2 2h-2M7 9h6m-6 3h6m-6 3h3" />
-      </symbol>
       <symbol id="i-film" viewBox="0 0 24 24">
         <rect x="2.5" y="4" width="19" height="16" rx="3" />
         <path d="M7 4v16m10-16v16M3 9h4m10 0h4M3 15h4m10 0h4" />
@@ -117,7 +122,13 @@
     </svg>
     <header id="top" class="hero">
       <div class="scene" aria-hidden="true">
-        <img class="land" src="assets/shore.svg" fetchpriority="high" width="1200" height="840" alt="" />
+        <div class="land">
+          <img class="coast" src="assets/shore.svg?v=orbit" fetchpriority="high" alt="" />
+          <img class="comet" src="assets/comet.svg" alt="" />
+          <img class="tide" src="assets/tide.svg" alt="" />
+          <div class="train"><img src="assets/train.svg" alt="" /></div>
+          <img class="pines" src="assets/pines.svg" alt="" />
+        </div>
         <div class="twinkles"></div>
         <div class="meteor"></div>
         <div class="meteor second"></div>
@@ -127,7 +138,8 @@
           ><img src="assets/star.svg" width="34" height="34" alt="" /><span>STARDUST</span></a
         >
         <div class="navlinks" id="navlinks">
-          <a href="#flagship">精选作品</a>
+          <a href="#flagship">高星项目</a>
+          <a href="#showcase">作品实例</a>
           <a href="#ecosystem">项目索引</a>
           <a href="#principles">关于我</a>
         </div>
@@ -164,19 +176,18 @@
       </nav>
       <div class="frame introduction">
         <h1><img src="assets/letters.svg" width="521" height="71" alt="STARDUST" /></h1>
-        <p><span>我给 DeepSeek Harness 做插件，</span><span>也把 AI 新闻做成视频。</span></p>
+        <p><span>我为 DeepSeek Harness 开发插件，</span><span>用代码做动画。</span></p>
         <div class="buttons">
-          <a class="btn primary" href="#flagship"
-            >浏览作品
-            <svg class="ico ico-down" aria-hidden="true" width="20" height="20"><use href="#i-down" /></svg
-          ></a>
+          <a class="btn primary" href="#showcase">
+            <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>看作品实例
+          </a>
           <a class="btn glass" href="#project/dsh-suite"
             ><svg class="ico ico-box" aria-hidden="true" width="20" height="20"><use href="#i-box" /></svg>
             插件套件</a
           >
         </div>
       </div>
-      <button class="motion icon" id="motion-toggle" type="button" aria-label="暂停星空动效">
+      <button class="motion icon" id="motion-toggle" type="button" aria-label="暂停网页动效">
         <svg class="ico ico-pause" aria-hidden="true" width="20" height="20"><use href="#i-pause" /></svg
         ><svg class="ico ico-play" aria-hidden="true" width="20" height="20"><use href="#i-play" /></svg>
       </button>
@@ -184,40 +195,118 @@
     <main id="main" class="frame" tabindex="-1">
       <section id="flagship" aria-labelledby="featured-title" class="block">
         <div class="section-top">
-          <h2 id="featured-title">精选作品</h2>
-          <div class="gallery-controls">
-            <span id="gallery-position" aria-live="polite"></span>
-            <button
-              type="button"
-              class="icon circle"
-              id="prev"
-              aria-controls="gallery"
-              aria-label="上一组作品"
-            >
-              <svg class="ico ico-back" aria-hidden="true" width="20" height="20"><use href="#i-back" /></svg>
-            </button>
-            <button
-              type="button"
-              class="icon circle"
-              id="next"
-              aria-controls="gallery"
-              aria-label="下一组作品"
-            >
-              <svg class="ico ico-arrow" aria-hidden="true" width="20" height="20">
-                <use href="#i-arrow" />
-              </svg>
-            </button>
-          </div>
+          <h2 id="featured-title">高星项目</h2>
+          <a
+            class="star-source"
+            href="https://github.com/STARDUSTLC666?tab=repositories&amp;sort=stargazers"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+            <span id="star-status">星标 · 2026-12-13</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-external" /></svg>
+          </a>
         </div>
-        <div class="gallery" id="gallery" aria-label="作品画廊"></div>
+        <div class="gallery" id="gallery"></div>
         <noscript
           ><p>
             启用 JavaScript 可以查看作品截图和按用途搜索。也可以直接查看<a
               href="https://github.com/STARDUSTLC666/dsh-suite"
               >插件套件</a
-            >和<a href="https://github.com/STARDUSTLC666/ai-daily-briefing">AI 日报</a>。
+            >。
           </p></noscript
         >
+      </section>
+
+      <section id="showcase" class="showcase" aria-labelledby="show-title">
+        <div class="section-top">
+          <h2 id="show-title">作品实例</h2>
+          <div class="modes" role="group" aria-label="选择作品形式">
+            <button type="button" data-mode="film" aria-pressed="true">短片</button>
+            <button type="button" data-mode="slides" aria-pressed="false">分镜稿</button>
+            <button type="button" data-mode="orbit" aria-pressed="false">互动星环</button>
+          </div>
+        </div>
+        <article id="film" class="sample">
+          <div class="stage">
+            <video
+              preload="none"
+              playsinline
+              poster="examples/orbit.webp"
+              aria-label="星环，12 秒配乐动画，无对白"
+              src="examples/orbit.mp4"
+            ></video>
+            <button type="button" id="play-film" aria-label="播放星环短片">
+              <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+            </button>
+          </div>
+          <div class="notes">
+            <small>01 / REMOTION</small>
+            <h3>星环</h3>
+            <p>
+              从一束逆光开始，拉远镜头，直到七层星环全部入画。用 React 写下 360 帧动画，配上合成器的声音。
+            </p>
+            <span>00:12　·　720p　·　30 fps</span>
+            <div class="buttons">
+              <a class="btn primary" href="examples/orbit.mp4" download="STARDUST-Orbit.mp4">
+                <svg class="ico" aria-hidden="true"><use href="#i-save" /></svg>下载 MP4
+              </a>
+              <a class="related" href="#project/dsh-remotion">Remotion →</a>
+            </div>
+          </div>
+        </article>
+        <article id="slides" class="sample" hidden>
+          <div class="slide-viewer">
+            <button class="stage" id="enlarge-slide" type="button" aria-label="放大当前分镜">
+              <img src="examples/slide-1.jpg" alt="星环，12 秒短片的四个镜头" width="1280" height="720" />
+              <svg class="ico" aria-hidden="true"><use href="#i-expand" /></svg>
+            </button>
+            <div class="pager">
+              <button class="icon" type="button" id="back-page" aria-label="上一页分镜" disabled>
+                <svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>
+              </button>
+              <span id="page-number" aria-live="polite">1 / 5</span>
+              <button class="icon" type="button" id="next-page" aria-label="下一页分镜">
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="notes">
+            <small>02 / DSH-PPT</small>
+            <h3>分镜手记</h3>
+            <p id="page-story">
+              短片有四个镜头。翻页看看光线、机位和片名如何配合，也可以下载演示稿，在 PowerPoint
+              里改写自己的分镜。
+            </p>
+            <span>5 页　·　16:9　·　含演讲备注</span>
+            <div class="buttons">
+              <a class="btn primary" href="examples/orbit.pptx" download="STARDUST-Orbit.pptx">
+                <svg class="ico" aria-hidden="true"><use href="#i-save" /></svg>下载 PPTX
+              </a>
+              <a class="related" href="#project/dsh-ppt">演示文稿 →</a>
+            </div>
+          </div>
+        </article>
+        <article id="orbit" class="sample" hidden>
+          <div class="stage">
+            <canvas width="1280" height="720" aria-label="可调整视角与色调的星环"></canvas>
+            <button type="button" class="icon" id="orbit-toggle" aria-label="暂停旋转">
+              <svg class="ico" aria-hidden="true"><use href="#i-pause" /></svg>
+            </button>
+          </div>
+          <div class="notes">
+            <small>03 / CANVAS</small>
+            <h3>你的星环</h3>
+            <p>这里运行着短片里的同一套轨道。左右拖动星球，或调整滑杆，看看 5,400 颗粒子如何绕行。</p>
+            <label for="angle">倾角 <output id="degrees" for="angle">−18°</output></label>
+            <input type="range" id="angle" min="-60" max="60" step="1" value="-18" />
+            <div class="tints" role="group" aria-label="星球色调">
+              <button type="button" aria-pressed="true">星蓝</button>
+              <button type="button" aria-pressed="false">落日</button>
+              <button type="button" aria-pressed="false">极光</button>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section id="ecosystem" class="block" aria-labelledby="index-title">
@@ -259,12 +348,8 @@
             插件，想让写报告、回邮件、给视频配音这些日常工作更顺手。
           </p>
           <p>
-            我也在做
-            <a class="inline-link" href="#project/ai-daily-briefing"
-              >AI 日报
-              <svg class="ico ico-external" aria-hidden="true" width="20" height="20">
-                <use href="#i-external" /></svg></a
-            >，尝试把中文科技新闻从选题、核对来源到配音和剪辑串起来。
+            这次，我把同一颗星球放进了短片、分镜稿和浏览器里。
+            <a class="inline-link" href="#showcase">去看看《星环》 →</a>
           </p>
           <p class="tech">
             TypeScript · JavaScript · Python · C#<br />React · Remotion · GSAP · Blender · FFmpeg
@@ -311,19 +396,26 @@
       <div class="detail-body"></div>
       <div class="toast" role="status" hidden></div>
     </dialog>
-    <dialog id="zoom" aria-label="工作台截图">
+    <dialog id="zoom" aria-label="图片预览">
       <button class="icon" id="unzoom" aria-label="关闭大图" type="button" autofocus>
         <svg class="ico ico-close" aria-hidden="true" width="20" height="20">
           <use href="#i-close" />
         </svg></button
       ><img alt="" />
     </dialog>
-    <template id="card"
-      ><a class="work"
-        ><div class="illustration"><img alt="" width="640" height="384" /></div>
-        <h3></h3>
-        <p></p></a
-    ></template>
+    <template id="card">
+      <a class="work">
+        <div class="illustration"><img alt="" width="1440" height="900" /></div>
+        <div class="work-label">
+          <small></small>
+          <h3></h3>
+          <p></p>
+          <span class="star-count"
+            ><svg class="ico" aria-hidden="true"><use href="#i-star" /></svg><b></b
+          ></span>
+        </div>
+      </a>
+    </template>
     <template id="item"
       ><li>
         <a class="row"

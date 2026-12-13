@@ -1,7 +1,10 @@
-// Order also determines the featured gallery. Cover names match assets/ and screens/.
+// Project metadata, public demo screens and the offline star snapshot.
 export const projects = [
   {
     id: 'dsh-ppt',
+    label: 'SLIDES',
+    headline: '从大纲到可编辑的 PPTX',
+    stars: 88,
     title: '演示文稿',
     group: 'media',
     lang: 'JavaScript',
@@ -16,6 +19,9 @@ export const projects = [
   },
   {
     id: 'dsh-email',
+    label: 'MAIL',
+    headline: '多邮箱收发与定时投递',
+    stars: 60,
     title: '邮件工作台',
     group: 'work',
     lang: 'JavaScript',
@@ -30,6 +36,9 @@ export const projects = [
   },
   {
     id: 'dsh-remotion',
+    label: 'MOTION',
+    headline: '用 React 创作和导出视频',
+    stars: 51,
     title: 'Remotion 视频',
     group: 'media',
     lang: 'JavaScript',
@@ -100,6 +109,9 @@ export const projects = [
   },
   {
     id: 'dsh-hyperframes',
+    label: 'FRAMES',
+    headline: '用 HTML 编排视频动画',
+    stars: 44,
     title: 'HyperFrames 视频',
     group: 'media',
     lang: 'JavaScript',
@@ -126,18 +138,11 @@ export const projects = [
     included: false,
   },
   {
-    id: 'ai-daily-briefing',
-    title: 'AI 日报',
-    group: 'media',
-    lang: 'Python',
-    summary: '把中文 AI 新闻选题做成可追溯来源的视频。',
-    description:
-      '从采集和筛选开始，核对原始报道，再生成脚本、配音和视频。每期保留来源，便于回头检查具体说法。',
-    tip: '这是独立的 Python 项目。请从仓库的环境配置和运行示例开始。',
-    tags: '简报 科技 新闻 视频 Python 自动化',
-  },
-  {
     id: 'dsh-ffmpeg',
+    cover: 'ffmpeg',
+    label: 'EDIT',
+    headline: '剪辑、转码与分镜总览',
+    stars: 20,
     title: 'FFmpeg 工具',
     group: 'media',
     lang: 'JavaScript',
@@ -150,6 +155,10 @@ export const projects = [
   },
   {
     id: 'dsh-dream',
+    cover: 'dream',
+    label: 'MEMORY',
+    headline: '回顾任务，复用经验',
+    stars: 14,
     title: '任务记忆',
     group: 'work',
     lang: 'JavaScript',
